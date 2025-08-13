@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>EAT & SAVE WITH KEVIN - Golden Delivery</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiRUFUICYgU0FWRSBXSVRIIEtFVklOIiwic2hvcnRfbmFtZSI6IktldmluRGVsaXZlcnkiLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzEzMTYyNCIsInRoZW1lX2NvbG9yIjoiIzAwNzNGRiIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUIzYVdSMGFEMGlNalUySWlCb1pXbG5hSFE5SWpJMU5pSWdkbWxsZDBKdmVEMGlNQ0F3SURJMU5pQXlOVFlpSUdacGJHdzlJaU16Wmpac01EQWlQanh3WVhSb0lHUTlJazB5TlRZZ01USTRNall1TlNBeE16RTJNVE11TlNBeU1qSXhNRGt1TlNBeE9UQXhNRGt1TlNBeE9UQWdZekFnTFRNNExqVWdMVEU1TFRJd0xqVWdMVEU1SURJd0xqVnNNQ0F3YzJGaElDNDFMalVnTkM0MUlEUXVOU0EwTGpWOE1qVTJJREV5T0NvaklqNDhMM0JoZEdnK1BDOXpkbWMrIiwic2l6ZXMiOiIyNTZ4MjU2IiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .lightning-glow {
+            filter: drop-shadow(0 0 10px #3b82f6) drop-shadow(0 0 20px #3b82f6) drop-shadow(0 0 30px #3b82f6);
+            animation: lightning-pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes lightning-pulse {
+            0% { filter: drop-shadow(0 0 5px #3b82f6) drop-shadow(0 0 10px #3b82f6) drop-shadow(0 0 15px #3b82f6); }
+            100% { filter: drop-shadow(0 0 10px #3b82f6) drop-shadow(0 0 20px #3b82f6) drop-shadow(0 0 30px #3b82f6); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .savings-counter {
+            animation: savings-bounce 0.6s ease-out;
+        }
+
+        @keyframes savings-bounce {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .payment-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .payment-option.selected {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #667eea;
+            white-space: nowrap;
+            animation: typing 2s steps(20, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #667eea; }
+        }
+
+        .success-animation {
+            animation: success-pulse 0.6s ease-out;
+        }
+
+        @keyframes success-pulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #667eea;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen py-4 px-4">
+        <div class="container mx-auto max-w-lg">
+            <!-- Header -->
+            <div class="text-center mb-8 floating-animation">
+                <div class="lightning-glow text-6xl text-yellow-400 mb-4">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-white mb-2 typewriter">EAT & SAVE WITH KEVIN</h1>
+                <p class="text-blue-200 text-lg font-medium">⚡ GOLDEN DELIVERY ⚡</p>
+                <div class="mt-4 space-y-1 text-sm text-blue-100">
+                    <p>⭐ 5-Star Golden Delivery - 500+ Perfect Orders</p>
+                    <p>⚡ 20 Minutes Guaranteed vs 45+ Minutes on Apps</p>
+                    <p>💬 Text Kevin Directly - No Bots, Real Person</p>
+                    <p>🥇 Your Food Treated Like Gold</p>
+                </div>
+            </div>
+
+            <!-- Login Section -->
+            <div class="glass-card rounded-2xl p-6 mb-6" id="loginSection">
+                <h2 class="text-xl font-semibold text-white mb-4 text-center">Quick Login</h2>
+                <div class="space-y-4">
+                    <input type="email" id="userEmail" placeholder="Email or Phone" class="input-field w-full px-4 py-3 rounded-xl focus:outline-none font-medium">
+                    <input type="password" id="userPassword" placeholder="Password" class="input-field w-full px-4 py-3 rounded-xl focus:outline-none font-medium">
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center text-white">
+                            <input type="checkbox" id="rememberMe" class="mr-2 rounded">
+                            Remember me
+                        </label>
+                        <button class="text-blue-200 hover:text-white transition-colors">Guest Checkout</button>
+                    </div>
+                    <button onclick="handleLogin()" class="btn-gradient w-full py-3 rounded-xl text-white font-semibold text-lg">
+                        <span id="loginBtnText">Login</span>
+                        <div id="loginSpinner" class="loading-spinner mx-auto hidden"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Form -->
+            <div class="glass-card rounded-2xl p-6 mb-6" id="orderSection" style="display: none;">
+                <h2 class="text-xl font-semibold text-white mb-4 text-center">Order Details</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-white font-medium mb-2">🏪 Restaurant Name</label>
+                        <input type="text" id="restaurantName" placeholder="e.g., Little Mexican Grill" class="input-field w-full px-4 py-3 rounded-xl focus:outline-none font-medium" oninput="updateCalculations()">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-medium mb-2">📍 Restaurant Address</label>
+                        <div class="relative">
+                            <input type="text" id="restaurantAddress" placeholder="Restaurant address" class="input-field w-full px-4 py-3 pl-12 rounded-xl focus:outline-none font-medium">
+                            <i class="fas fa-map-marker-alt absolute left-4 top-4 text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2">💰 Order Cost</label>
+                        <div class="relative">
+                            <input type="number" id="orderCost" placeholder="25.00" step="0.01" class="input-field w-full px-4 py-3 pl-12 rounded-xl focus:outline-none font-medium" oninput="updateCalculations()">
+                            <span class="absolute left-4 top-4 text-blue-500 font-semibold">$</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2">👤 Your Name</label>
+                        <input type="text" id="customerName" placeholder="Your full name" class="input-field w-full px-4 py-3 rounded-xl focus:outline-none font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2">📞 Your Phone</label>
+                        <input type="tel" id="customerPhone" placeholder="(555) 123-4567" class="input-field w-full px-4 py-3 rounded-xl focus:outline-none font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2">🏠 Delivery Address</label>
+                        <div class="relative">
+                            <input type="text" id="deliveryAddress" placeholder="Your delivery address" class="input-field w-full px-4 py-3 pl-12 rounded-xl focus:outline-none font-medium">
+                            <i class="fas fa-home absolute left-4 top-4 text-blue-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Savings Calculator -->
+            <div class="glass-card rounded-2xl p-6 mb-6" id="calculatorSection" style="display: none;">
+                <h2 class="text-xl font-semibold text-white mb-4 text-center">💰 Your Savings</h2>
+                
+                <div class="space-y-4">
+                    <!-- UberEats Breakdown -->
+                    <div class="bg-red-500 bg-opacity-20 rounded-xl p-4 border border-red-400">
+                        <h3 class="font-semibold text-red-200 mb-2">💸 With UberEats/DoorDash:</h3>
+                        <div class="space-y-1 text-sm text-red-100">
+                            <div class="flex justify-between">
+                                <span>Food Cost (inflated 25%):</span>
+                                <span id="uberFoodCost">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Delivery Fee:</span>
+                                <span>$3.99</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Service Fee (15%):</span>
+                                <span id="uberServiceFee">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>App Fee:</span>
+                                <span>$1.99</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Tax (8%):</span>
+                                <span id="uberTax">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Tip (18%):</span>
+                                <span id="uberTip">$0.00</span>
+                            </div>
+                            <hr class="border-red-400 my-2">
+                            <div class="flex justify-between font-bold text-lg">
+                                <span>Total:</span>
+                                <span id="uberTotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kevin's Pricing -->
+                    <div class="bg-green-500 bg-opacity-20 rounded-xl p-4 border border-green-400">
+                        <h3 class="font-semibold text-green-200 mb-2">🥇 With Kevin Golden Delivery:</h3>
+                        <div class="space-y-1 text-sm text-green-100">
+                            <div class="flex justify-between">
+                                <span>Food Cost (regular price):</span>
+                                <span id="kevinFoodCost">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Golden Delivery:</span>
+                                <span>$7.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Tip (average):</span>
+                                <span>$4.00</span>
+                            </div>
+                            <hr class="border-green-400 my-2">
+                            <div class="flex justify-between font-bold text-lg">
+                                <span>Total:</span>
+                                <span id="kevinTotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Display -->
+                    <div class="bg-yellow-500 bg-opacity-20 rounded-xl p-4 border border-yellow-400 text-center">
+                        <h3 class="font-semibold text-yellow-200 mb-2">🎉 YOUR SAVINGS:</h3>
+                        <div class="text-4xl font-bold text-yellow-100 savings-counter" id="savingsAmount">$0.00</div>
+                        <p class="text-yellow-200 text-sm mt-2">Per order with Kevin!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Gateway -->
+            <div class="glass-card rounded-2xl p-6 mb-6" id="paymentSection" style="display: none;">
+                <h2 class="text-xl font-semibold text-white mb-4 text-center">💳 Pay Kevin</h2>
+                
+                <div class="text-center mb-4">
+                    <p class="text-white">Amount to Pay Kevin:</p>
+                    <div class="text-3xl font-bold text-green-400" id="paymentAmount">$11.00</div>
+                    <p class="text-sm text-blue-200">($7.00 delivery + $4.00 tip)</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="payment-option glass-card rounded-xl p-4 text-center border-2 border-transparent" onclick="selectPayment('paypal')">
+                        <i class="fab fa-paypal text-2xl text-blue-400 mb-2"></i>
+                        <p class="text-white text-sm font-medium">PayPal</p>
+                    </div>
+                    <div class="payment-option glass-card rounded-xl p-4 text-center border-2 border-transparent" onclick="selectPayment('zelle')">
+                        <i class="fas fa-university text-2xl text-purple-400 mb-2"></i>
+                        <p class="text-white text-sm font-medium">Zelle</p>
+                    </div>
+                    <div class="payment-option glass-card rounded-xl p-4 text-center border-2 border-transparent" onclick="selectPayment('cash')">
+                        <i class="fas fa-money-bill-wave text-2xl text-green-400 mb-2"></i>
+                        <p class="text-white text-sm font-medium">Cash</p>
+                    </div>
+                    <div class="payment-option glass-card rounded-xl p-4 text-center border-2 border-transparent" onclick="selectPayment('apple')">
+                        <i class="fab fa-apple text-2xl text-white mb-2"></i>
+                        <p class="text-white text-sm font-medium">Apple Pay</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <button onclick="sendOrder()" class="btn-gradient w-full py-4 rounded-2xl text-white font-bold text-xl mb-6" id="orderButton" style="display: none;">
+                <span id="orderBtnText">⚡ SEND ORDER TO KEVIN ⚡</span>
+                <div id="orderSpinner" class="loading-spinner mx-auto hidden"></div>
+            </button>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="glass-card rounded-2xl p-6 text-center" style="display: none;">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="text-2xl font-bold text-white mb-2">Order Sent to Kevin!</h2>
+                <p class="text-blue-200 mb-4">Kevin will confirm your order shortly. Estimated delivery: 20 minutes</p>
+                <div class="bg-green-500 bg-opacity-20 rounded-xl p-4 border border-green-400">
+                    <p class="text-green-200 font-semibold">You saved <span id="finalSavings">$0.00</span> with Kevin!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPayment = 'cash';
+        let isLoggedIn = false;
+
+        function handleLogin() {
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            const loginBtn = document.getElementById('loginBtnText');
+            const spinner = document.getElementById('loginSpinner');
+
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Simulate login loading
+            loginBtn.style.display = 'none';
+            spinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                isLoggedIn = true;
+                
+                // Auto-fill user data
+                document.getElementById('customerName').value = 'John Doe';
+                document.getElementById('customerPhone').value = '(555) 123-4567';
+                document.getElementById('deliveryAddress').value = '123 Main St, City, ST 12345';
+
+                // Show order section
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('orderSection').style.display = 'block';
+                document.getElementById('calculatorSection').style.display = 'block';
+                document.getElementById('paymentSection').style.display = 'block';
+                document.getElementById('orderButton').style.display = 'block';
+
+                // Reset login button
+                loginBtn.style.display = 'inline';
+                spinner.classList.add('hidden');
+            }, 1500);
+        }
+
+        function updateCalculations() {
+            const orderCost = parseFloat(document.getElementById('orderCost').value) || 0;
+            
+            if (orderCost <= 0) return;
+
+            // UberEats calculation
+            const uberFoodCost = orderCost * 1.25;
+            const uberDelivery = 3.99;
+            const uberServiceFee = uberFoodCost * 0.15;
+            const uberAppFee = 1.99;
+            const uberSubtotal = uberFoodCost + uberDelivery + uberServiceFee + uberAppFee;
+            const uberTax = uberSubtotal * 0.08;
+            const uberTip = (uberSubtotal + uberTax) * 0.18;
+            const uberTotal = uberSubtotal + uberTax + uberTip;
+
+            // Kevin's pricing
+            const kevinFoodCost = orderCost;
+            const kevinDelivery = 7.00;
+            const kevinTip = 4.00;
+            const kevinTotal = kevinFoodCost + kevinDelivery + kevinTip;
+
+            // Savings
+            const savings = uberTotal - kevinTotal;
+
+            // Update display
+            document.getElementById('uberFoodCost').textContent = `$${uberFoodCost.toFixed(2)}`;
+            document.getElementById('uberServiceFee').textContent = `$${uberServiceFee.toFixed(2)}`;
+            document.getElementById('uberTax').textContent = `$${uberTax.toFixed(2)}`;
+            document.getElementById('uberTip').textContent = `$${uberTip.toFixed(2)}`;
+            document.getElementById('uberTotal').textContent = `$${uberTotal.toFixed(2)}`;
+
+            document.getElementById('kevinFoodCost').textContent = `$${kevinFoodCost.toFixed(2)}`;
+            document.getElementById('kevinTotal').textContent = `$${kevinTotal.toFixed(2)}`;
+
+            const savingsElement = document.getElementById('savingsAmount');
+            savingsElement.textContent = `$${Math.max(0, savings).toFixed(2)}`;
+            savingsElement.classList.add('savings-counter');
+            
+            setTimeout(() => {
+                savingsElement.classList.remove('savings-counter');
+            }, 600);
+        }
+
+        function selectPayment(method) {
+            // Remove selected class from all options
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+            selectedPayment = method;
+        }
+
+        function sendOrder() {
+            const restaurantName = document.getElementById('restaurantName').value;
+            const orderCost = document.getElementById('orderCost').value;
+            const customerName = document.getElementById('customerName').value;
+            const deliveryAddress = document.getElementById('deliveryAddress').value;
+
+            if (!restaurantName || !orderCost || !customerName || !deliveryAddress) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const orderBtn = document.getElementById('orderBtnText');
+            const spinner = document.getElementById('orderSpinner');
+
+            // Show loading
+            orderBtn.style.display = 'none';
+            spinner.classList.remove('hidden');
+
+            // Simulate order processing
+            setTimeout(() => {
+                const savings = document.getElementById('savingsAmount').textContent;
+                document.getElementById('finalSavings').textContent = savings;
+                
+                // Hide all sections except success
+                document.getElementById('orderSection').style.display = 'none';
+                document.getElementById('calculatorSection').style.display = 'none';
+                document.getElementById('paymentSection').style.display = 'none';
+                document.getElementById('orderButton').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+
+                // Add success animation
+                document.getElementById('successMessage').classList.add('success-animation');
+            }, 2000);
+        }
+
+        // Auto-select cash payment by default
+        document.addEventListener('DOMContentLoaded', function() {
+            selectPayment('cash');
+        });
+
+        // Service Worker Registration for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:application/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZXZlbnQpIHsNCiAgc2VsZi5za2lwV2FpdGluZygpOw0KfSk7DQoNCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbihldmVudCkgew0KICA7DQp9KTs=')
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDpz8OhZ9Y%2BXZU%2BsSJ69V2Q2PSOnbBxHW9qnJ2csH3xu3ipzTFmKQnJWfny%2BqhM2veER2vWJz%2BlYmav3Wkm6vACwLsiKg690aJBq6y2XfPmfChiaN9gJNE%2F5sKIfoG8R%2B4KWRHEVDUg%2BnEvrpDWIZeumZ%2FcdfYzhkm4bI%2BKXJgrMfbvSaEa%2BD%2BgBpU7YNQ%2B4Zs2lZM1OUCCnzH8F57DAA5MVhXUITgBjpSMMfowUGA4ORMFH1KhIOFEubM4sFYdE5kgBY%2FRolvkm1zbFT44447qsnLRe58llD7%2BUlV%2BozDzyak58M9xdrcVEx0wxX3zyea57GdNjMP5Vy9IopKiz93dZP64tq7vaEcs52qX2tdobaQi0oZm%2BmFnQlAKotBcew6Nsy%2BjL5aVDehiGhyQTrB556XaX2QS7f1NIt71RSUA4O%2FmfC0%2F72mvPyeMWujWiHtO7ztaF2OeIEd6dylKQQEUh%2BbPePWaNpxZukUF8sNSTpOUSHQBbcv7lxdyfKGmweemR6iIOjnfL9Lwj%2BHSlmfu4%3D";
+        window.__genspark_locale = "en-US";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDpz8OhZ9Y+XZU+sSJ69V2Q2PSOnbBxHW9qnJ2csH3xu3ipzTFmKQnJWfny+qhM2veER2vWJz+lYmav3Wkm6vACwLsiKg690aJBq6y2XfPmfChiaN9gJNE/5sKIfoG8R+4KWRHEVDUg+nEvrpDWIZeumZ/cdfYzhkm4bI+KXJgrMfbvSaEa+D+gBpU7YNQ+4Zs2lZM1OUCCnzH8F57DAA5MVhXUITgBjpSMMfowUGA4ORMFH1KhIOFEubM4sFYdE5kgBY/Rolvkm1zbFT44447qsnLRe58llD7+UlV+ozDzyak58M9xdrcVEx0wxX3zyea57GdNjMP5Vy9IopKiz93dZP64tq7vaEcs52qX2tdobaQi0oZm+mFnQlAKotBcew6Nsy+jL5aVDehiGhyQTrB556XaX2QS7f1NIt71RSUA4O/mfC0/72mvPyeMWujWiHtO7ztaF2OeIEd6dylKQQEUh+bPePWaNpxZukUF8sNSTpOUSHQBbcv7lxdyfKGmweemR6iIOjnfL9Lwj+HSlmfu4=";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
